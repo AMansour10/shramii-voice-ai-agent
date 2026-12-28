@@ -1,0 +1,35 @@
+{
+  "schema": "\nCREATE TABLE IF NOT EXISTS technicians (\n    id TEXT PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS customers (\n    id SERIAL PRIMARY KEY, name TEXT NOT NULL, phone TEXT UNIQUE NOT NULL,\n    do_not_call BOOLEAN DEFAULT FALSE);\nCREATE TABLE IF NOT EXISTS visits (\n    visit_id TEXT PRIMARY KEY, customer_phone TEXT REFERENCES customers(phone),\n    appliance TEXT, slot TEXT, technician_id TEXT REFERENCES technicians(id),\n    status TEXT);\nCREATE TABLE IF NOT EXISTS waiting_list (\n    id SERIAL PRIMARY KEY, customer_name TEXT, phone TEXT, appliance TEXT,\n    position INT);\nCREATE TABLE IF NOT EXISTS call_responses (\n    id SERIAL PRIMARY KEY, visit_id TEXT REFERENCES visits(visit_id),\n    key_pressed TEXT, status TEXT, created_at TIMESTAMPTZ DEFAULT now());\nCREATE TABLE IF NOT EXISTS final_schedule (\n    technician_id TEXT REFERENCES technicians(id), slot TEXT NOT NULL,\n    customer_name TEXT, appliance TEXT, source TEXT,\n    UNIQUE (technician_id, slot));          -- no double booking, ever\n",
+  "schedule_query": "\nSELECT t.name AS technician, s.slot, s.customer_name, s.appliance, s.source\nFROM final_schedule s JOIN technicians t ON t.id = s.technician_id\nORDER BY t.name, s.slot;\n",
+  "final_schedule": {
+    "T1": [],
+    "T2": [
+      {
+        "slot": "09:00",
+        "customer": "Neha Kapoor",
+        "appliance": "washing machine",
+        "source": "waiting_list"
+      },
+      {
+        "slot": "16:00",
+        "customer": "Sanjay Bose",
+        "appliance": "refrigerator",
+        "source": "waiting_list"
+      }
+    ],
+    "T3": [
+      {
+        "slot": "09:00",
+        "customer": "Divya Nair",
+        "appliance": "geyser",
+        "source": "confirmed"
+      },
+      {
+        "slot": "11:00",
+        "customer": "Pooja Iyer",
+        "appliance": "air conditioner",
+        "source": "waiting_list"
+      }
+    ]
+  }
+}

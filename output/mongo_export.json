@@ -1,0 +1,309 @@
+{
+  "documents": [
+    {
+      "visit_id": "V01",
+      "customer": "Priya Sharma",
+      "call_status": "invalid_key",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '7'",
+        "Agent: '7' is not a valid option. Please press 1, 2 or 3."
+      ],
+      "extracted_details": {},
+      "decision": {
+        "action": "retry_menu",
+        "reason": "Invalid key pressed; replay the menu once, then human if it repeats."
+      }
+    },
+    {
+      "visit_id": "V02",
+      "customer": "Rahul Verma",
+      "call_status": "no_answer",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: None",
+        "Agent: No answer. We will retry once later and send an SMS."
+      ],
+      "extracted_details": {},
+      "decision": {
+        "action": "retry_later",
+        "reason": "No answer; retry once, then SMS, keep the slot for now."
+      }
+    },
+    {
+      "visit_id": "V03",
+      "customer": "Anita Gupta",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Actually, I will not be home tomorrow",
+        "[Human handoff] Reason: Confirmed, then said they will not be home - contradictory."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Actually, I will not be home tomorrow",
+        "address_landmark": "",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Confirmed, then said they will not be home - contradictory."
+      }
+    },
+    {
+      "visit_id": "V04",
+      "customer": "Vikram Patel",
+      "call_status": "reschedule",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '3'",
+        "Agent: No problem, let us pick a new time for your visit.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Come sometime after lunch, maybe",
+        "[Human handoff] Reason: Preferred time slot is unclear."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Come sometime after lunch, maybe",
+        "address_landmark": "",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Preferred time slot is unclear."
+      }
+    },
+    {
+      "visit_id": "V05",
+      "customer": "Sneha Reddy",
+      "call_status": "reschedule",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '3'",
+        "Agent: No problem, let us pick a new time for your visit.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: I want the 2 pm slot only, near City Mall"
+      ],
+      "extracted_details": {
+        "appliance_problem": "I want the 2 pm slot only, near City Mall",
+        "address_landmark": "city mall",
+        "preferred_slot": "14:00",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "move_visit",
+        "reason": "Customer asked to reschedule; move to the preferred slot if free."
+      }
+    },
+    {
+      "visit_id": "V06",
+      "customer": "Arjun Mehta",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: There is a burning smell from the washing machine, near the park",
+        "[Human handoff] Reason: Safety risk reported by the customer."
+      ],
+      "extracted_details": {
+        "appliance_problem": "There is a burning smell from the washing machine, near the park",
+        "address_landmark": "the park",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": true
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Safety risk reported by the customer."
+      }
+    },
+    {
+      "visit_id": "V07",
+      "customer": "Kavita Joshi",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Fridge is not cooling, near the metro station, 2 pm slot",
+        "Agent: I don't have that information, a team member will call you back.",
+        "[Human handoff] Reason: Question not covered by the FAQ/price list."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Fridge is not cooling, near the metro station, 2 pm slot",
+        "address_landmark": "the metro station",
+        "preferred_slot": "14:00",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Question not covered by the FAQ/price list."
+      }
+    },
+    {
+      "visit_id": "V08",
+      "customer": "Manish Tiwari",
+      "call_status": "do_not_call",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: None",
+        "Agent: Understood, we will not call you again. Sorry for the trouble."
+      ],
+      "extracted_details": {},
+      "decision": {
+        "action": "suppress_number",
+        "reason": "Customer asked not to be called; add to do-not-call list."
+      }
+    },
+    {
+      "visit_id": "V09",
+      "customer": "Divya Nair",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Geyser water is not heating, near Green Park, 9 am"
+      ],
+      "extracted_details": {
+        "appliance_problem": "Geyser water is not heating, near Green Park, 9 am",
+        "address_landmark": "green park",
+        "preferred_slot": "09:00",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "keep_visit",
+        "reason": "Customer confirmed; slot stays booked."
+      }
+    },
+    {
+      "visit_id": "V10",
+      "customer": "Rohit Malhotra",
+      "call_status": "cancelled",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '2'",
+        "Agent: Your visit is cancelled. You can rebook any time."
+      ],
+      "extracted_details": {},
+      "decision": {
+        "action": "free_slot",
+        "reason": "Customer cancelled; offer the slot to the waiting list."
+      }
+    }
+  ],
+  "human_cases_query": {
+    "decision.action": "human_handoff"
+  },
+  "human_cases_found": [
+    {
+      "visit_id": "V03",
+      "customer": "Anita Gupta",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Actually, I will not be home tomorrow",
+        "[Human handoff] Reason: Confirmed, then said they will not be home - contradictory."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Actually, I will not be home tomorrow",
+        "address_landmark": "",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Confirmed, then said they will not be home - contradictory."
+      }
+    },
+    {
+      "visit_id": "V04",
+      "customer": "Vikram Patel",
+      "call_status": "reschedule",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '3'",
+        "Agent: No problem, let us pick a new time for your visit.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Come sometime after lunch, maybe",
+        "[Human handoff] Reason: Preferred time slot is unclear."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Come sometime after lunch, maybe",
+        "address_landmark": "",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Preferred time slot is unclear."
+      }
+    },
+    {
+      "visit_id": "V06",
+      "customer": "Arjun Mehta",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: There is a burning smell from the washing machine, near the park",
+        "[Human handoff] Reason: Safety risk reported by the customer."
+      ],
+      "extracted_details": {
+        "appliance_problem": "There is a burning smell from the washing machine, near the park",
+        "address_landmark": "the park",
+        "preferred_slot": "unclear",
+        "language": "english",
+        "urgent": true
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Safety risk reported by the customer."
+      }
+    },
+    {
+      "visit_id": "V07",
+      "customer": "Kavita Joshi",
+      "call_status": "confirmed",
+      "transcript": [
+        "Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Customer pressed: '1'",
+        "Agent: Thank you, your visit tomorrow is confirmed.",
+        "Agent: Please tell me the appliance problem, a landmark near your home, and your preferred time slot.",
+        "Customer: Fridge is not cooling, near the metro station, 2 pm slot",
+        "Agent: I don't have that information, a team member will call you back.",
+        "[Human handoff] Reason: Question not covered by the FAQ/price list."
+      ],
+      "extracted_details": {
+        "appliance_problem": "Fridge is not cooling, near the metro station, 2 pm slot",
+        "address_landmark": "the metro station",
+        "preferred_slot": "14:00",
+        "language": "english",
+        "urgent": false
+      },
+      "decision": {
+        "action": "human_handoff",
+        "reason": "Question not covered by the FAQ/price list."
+      }
+    }
+  ]
+}

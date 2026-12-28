@@ -1,0 +1,138 @@
+[
+  {
+    "case_no": 1,
+    "customer": "Priya Sharma",
+    "call_status": "invalid_key",
+    "details": {},
+    "decision": {
+      "action": "retry_menu",
+      "reason": "Invalid key pressed; replay the menu once, then human if it repeats."
+    }
+  },
+  {
+    "case_no": 2,
+    "customer": "Rahul Verma",
+    "call_status": "no_answer",
+    "details": {},
+    "decision": {
+      "action": "retry_later",
+      "reason": "No answer; retry once, then SMS, keep the slot for now."
+    }
+  },
+  {
+    "case_no": 3,
+    "customer": "Anita Gupta",
+    "call_status": "confirmed",
+    "details": {
+      "appliance_problem": "Actually, I will not be home tomorrow",
+      "address_landmark": "",
+      "preferred_slot": "unclear",
+      "language": "english",
+      "urgent": false
+    },
+    "decision": {
+      "action": "human_handoff",
+      "reason": "Confirmed, then said they will not be home - contradictory."
+    }
+  },
+  {
+    "case_no": 4,
+    "customer": "Vikram Patel",
+    "call_status": "reschedule",
+    "details": {
+      "appliance_problem": "Come sometime after lunch, maybe",
+      "address_landmark": "",
+      "preferred_slot": "unclear",
+      "language": "english",
+      "urgent": false
+    },
+    "decision": {
+      "action": "human_handoff",
+      "reason": "Preferred time slot is unclear."
+    }
+  },
+  {
+    "case_no": 5,
+    "customer": "Sneha Reddy",
+    "call_status": "reschedule",
+    "details": {
+      "appliance_problem": "I want the 2 pm slot only, near City Mall",
+      "address_landmark": "city mall",
+      "preferred_slot": "14:00",
+      "language": "english",
+      "urgent": false
+    },
+    "decision": {
+      "action": "move_visit",
+      "reason": "Customer asked to reschedule; move to the preferred slot if free."
+    }
+  },
+  {
+    "case_no": 6,
+    "customer": "Arjun Mehta",
+    "call_status": "confirmed",
+    "details": {
+      "appliance_problem": "There is a burning smell from the washing machine, near the park",
+      "address_landmark": "the park",
+      "preferred_slot": "unclear",
+      "language": "english",
+      "urgent": true
+    },
+    "decision": {
+      "action": "human_handoff",
+      "reason": "Safety risk reported by the customer."
+    }
+  },
+  {
+    "case_no": 7,
+    "customer": "Kavita Joshi",
+    "call_status": "confirmed",
+    "details": {
+      "appliance_problem": "Fridge is not cooling, near the metro station, 2 pm slot",
+      "address_landmark": "the metro station",
+      "preferred_slot": "14:00",
+      "language": "english",
+      "urgent": false
+    },
+    "decision": {
+      "action": "human_handoff",
+      "reason": "Question not covered by the FAQ/price list."
+    }
+  },
+  {
+    "case_no": 8,
+    "customer": "Manish Tiwari",
+    "call_status": "do_not_call",
+    "details": {},
+    "decision": {
+      "action": "suppress_number",
+      "reason": "Customer asked not to be called; add to do-not-call list."
+    }
+  },
+  {
+    "case_no": 0,
+    "customer": "Divya Nair",
+    "call_status": "confirmed",
+    "details": {
+      "appliance_problem": "Geyser water is not heating, near Green Park, 9 am",
+      "address_landmark": "green park",
+      "preferred_slot": "09:00",
+      "language": "english",
+      "urgent": false
+    },
+    "decision": {
+      "action": "keep_visit",
+      "reason": "Customer confirmed; slot stays booked."
+    }
+  },
+  {
+    "case_no": 0,
+    "customer": "Rohit Malhotra",
+    "call_status": "cancelled",
+    "details": {},
+    "decision": {
+      "action": "free_slot",
+      "reason": "Customer cancelled; offer the slot to the waiting list."
+    }
+  }
+]
